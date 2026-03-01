@@ -1,10 +1,10 @@
-# Active Context: Next.js Starter Template
+# Active Context: FaceSwap Studio Platform
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Platform Status**: ✅ UI Complete — AI Integration Required
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+The project has been transformed into a FaceSwap Studio platform. The full UI is built and functional. The AI processing backend requires connecting to an external face-swap service (e.g., Replicate API).
 
 ## Recently Completed
 
@@ -14,74 +14,45 @@ The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. I
 - [x] ESLint configuration
 - [x] Memory bank documentation
 - [x] Recipe system for common features
+- [x] FaceSwap Studio platform UI (Arabic RTL)
+- [x] Video upload with drag-and-drop support
+- [x] Face image upload with drag-and-drop support
+- [x] Processing progress bar with animated steps
+- [x] Result display with download button
+- [x] API route scaffold at `/api/faceswap`
+- [x] Integration instructions in API route comments
 
 ## Current Structure
 
 | File/Directory | Purpose | Status |
 |----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
+| `src/app/page.tsx` | FaceSwap Studio main UI | ✅ Ready |
+| `src/app/layout.tsx` | Root layout (Arabic RTL) | ✅ Ready |
+| `src/app/globals.css` | Platform styles + CSS vars | ✅ Ready |
+| `src/app/api/faceswap/route.ts` | Face swap API endpoint | ⚠️ Needs AI service |
 | `.kilocode/` | AI context & recipes | ✅ Ready |
 
-## Current Focus
+## Platform Features
 
-The template is ready. Next steps depend on user requirements:
+- **Video Upload**: Drag-and-drop or click, supports MP4/MOV/AVI/MKV up to 500MB
+- **Face Image Upload**: Drag-and-drop or click, supports JPG/PNG/WEBP up to 10MB
+- **Progress Tracking**: Animated progress bar with Arabic status messages
+- **Result Display**: Video preview + download button
+- **Arabic RTL UI**: Full right-to-left layout with Arabic text
+- **Responsive Design**: Works on mobile and desktop
 
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
+## AI Integration Required
 
-## Quick Start Guide
+To make the face swap actually work, connect one of these services in `src/app/api/faceswap/route.ts`:
 
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
-```
-
-### To add components:
-
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+1. **Replicate.com** — `replicate.com` — easiest, pay-per-use
+   - Set `REPLICATE_API_TOKEN` in `.env.local`
+2. **RunPod Serverless** — custom roop/insightface deployment
+3. **Self-hosted** — roop-unleashed or SimSwap on GPU server
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
 | Initial | Template created with base setup |
+| 2026-03-01 | Transformed into FaceSwap Studio platform with full Arabic UI |
